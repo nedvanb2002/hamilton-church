@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamilton Community Church — Production & Worship</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:   #4A8FD4;
+      --gold-lt:#72B0F0;
+      --dark:   #0D1018;
+      --dark2:  #111622;
+      --dark3:  #182030;
+      --text:   #E4E8F4;
+      --muted:  #8A92B2;
+      --card:   #161E30;
+      --radius: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 68px;
+      background: rgba(15,17,23,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,.18);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.05rem; font-weight: 700; letter-spacing: .02em;
+    }
+    .nav-logo img { height: 38px; width: auto; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: .9rem; color: var(--muted); letter-spacing: .04em;
+      text-transform: uppercase; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--dark);
+      font-weight: 700; font-size: .85rem; letter-spacing: .06em;
+      text-transform: uppercase; padding: 9px 20px; border-radius: 6px;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--gold-lt); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 5vw 80px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,.14) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 100%, rgba(80,60,180,.12) 0%, transparent 60%),
+        var(--dark);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-eyebrow {
+      font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .hero-eyebrow span { width: 32px; height: 1px; background: var(--gold); display: inline-block; }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      max-width: 540px; color: var(--muted); font-size: 1.1rem;
+      margin: 0 auto 2.4rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      font-weight: 700; padding: 14px 32px; border-radius: 8px;
+      letter-spacing: .04em; font-size: .95rem;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid rgba(201,168,76,.45); color: var(--gold);
+      font-weight: 600; padding: 14px 32px; border-radius: 8px;
+      letter-spacing: .04em; font-size: .95rem;
+      transition: border-color .2s, background .2s, transform .15s;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold); background: rgba(201,168,76,.08);
+      transform: translateY(-2px);
+    }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: var(--muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      animation: bob 2s ease-in-out infinite;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px; height: 40px;
+      background: linear-gradient(var(--muted), transparent);
+    }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── Section shell ── */
+    section { padding: 100px 5vw; }
+    .section-label {
+      font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .8rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
+    .divider { width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin-bottom: 2rem; }
+
+    /* ── About ── */
+    .about { background: var(--dark2); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-visual .big-cross {
+      font-size: 14rem; color: rgba(201,168,76,.07);
+      line-height: 1; text-align: center; user-select: none;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .about-cards { display: grid; gap: 16px; position: relative; z-index: 1; }
+    .about-card {
+      background: var(--card); border: 1px solid rgba(201,168,76,.12);
+      border-radius: var(--radius); padding: 22px 26px;
+    }
+    .about-card .icon { font-size: 1.6rem; margin-bottom: .6rem; }
+    .about-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; }
+    .about-card p { font-size: .88rem; color: var(--muted); }
+
+    /* ── Stats ── */
+    .stats-bar {
+      background: var(--dark3);
+      border-top: 1px solid rgba(201,168,76,.12);
+      border-bottom: 1px solid rgba(201,168,76,.12);
+      padding: 0; /* override section padding */
+    }
+    .stats-inner {
+      display: flex; justify-content: center; flex-wrap: nowrap;
+      max-width: 900px; margin: 0 auto;
+      padding: 50px 5vw;
+    }
+    .stat { text-align: center; padding: 20px 50px; flex: 1; }
+    .stat + .stat { border-left: 1px solid rgba(201,168,76,.15); }
+    .stat-num {
+      font-size: 2.8rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+
+    /* ── Services ── */
+    .services { background: var(--dark); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius); padding: 32px;
+      transition: border-color .25s, transform .25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .service-card:hover { border-color: rgba(201,168,76,.3); transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .6rem; }
+    .service-card p { font-size: .88rem; color: var(--muted); }
+
+    /* ── Schedule ── */
+    .schedule { background: var(--dark2); }
+    .schedule-inner { max-width: 700px; margin: 0 auto; }
+    .schedule-list { display: grid; gap: 16px; }
+    .schedule-item {
+      background: var(--card); border: 1px solid rgba(201,168,76,.1);
+      border-radius: var(--radius); padding: 20px 28px;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .schedule-day {
+      min-width: 80px; text-align: center;
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+    }
+    .schedule-day strong {
+      display: block; font-size: 1.6rem; font-weight: 800; color: var(--gold);
+      line-height: 1; letter-spacing: -.02em;
+    }
+    .schedule-divider { width: 1px; height: 40px; background: rgba(201,168,76,.2); flex-shrink: 0; }
+    .schedule-info h4 { font-size: .95rem; font-weight: 700; }
+    .schedule-info p { font-size: .83rem; color: var(--muted); margin-top: 2px; }
+    .schedule-time {
+      margin-left: auto; font-size: .82rem; color: var(--gold);
+      font-weight: 600; white-space: nowrap;
+    }
+
+    /* ── Team ── */
+    .team { background: var(--dark); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .team-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius); padding: 28px 22px; text-align: center;
+      transition: border-color .25s, transform .25s;
+    }
+    .team-card:hover { border-color: rgba(201,168,76,.3); transform: translateY(-4px); }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      border: 2px solid rgba(201,168,76,.25);
+    }
+    .team-card h3 { font-size: 1rem; font-weight: 700; }
+    .team-card .role { font-size: .8rem; color: var(--gold); margin-top: 3px; }
+    .team-card .bio { font-size: .82rem; color: var(--muted); margin-top: .7rem; }
+
+    /* ── Gallery / Slideshow ── */
+    .gallery-section { background: var(--dark2); }
+    .slideshow {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      max-width: 900px; margin: 0 auto;
+      background: var(--card);
+    }
+    .slideshow-track {
+      display: flex; transition: transform .6s cubic-bezier(.4,0,.2,1);
+    }
+    .slideshow-track img {
+      min-width: 100%; height: 520px; object-fit: contain; flex-shrink: 0;
+      background: var(--dark);
+    }
+    .slideshow-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(0,0,0,.45); border: none; border-radius: 50%;
+      width: 44px; height: 44px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem; transition: background .2s;
+      z-index: 2;
+    }
+    .slideshow-btn:hover { background: var(--gold); color: var(--dark); }
+    .slideshow-btn.prev { left: 14px; }
+    .slideshow-btn.next { right: 14px; }
+    .slideshow-dots {
+      display: flex; justify-content: center; gap: 8px; margin-top: 16px;
+    }
+    .slideshow-dots button {
+      width: 8px; height: 8px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,.25); cursor: pointer; transition: background .2s;
+      padding: 0;
+    }
+    .slideshow-dots button.active { background: var(--gold); }
+
+    /* ── Volunteer ── */
+    .volunteer {
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 50%, rgba(201,168,76,.09) 0%, transparent 70%),
+        var(--dark3);
+      text-align: center;
+    }
+    .volunteer-inner { max-width: 620px; margin: 0 auto; }
+    .volunteer h2 { font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 800; margin-bottom: 1rem; }
+    .volunteer p { color: var(--muted); margin-bottom: 2rem; }
+    .form-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .form-field {
+      flex: 1; min-width: 160px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px; padding: 12px 16px;
+      color: var(--text); font-size: .9rem; font-family: inherit;
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-field:focus { border-color: var(--gold); }
+    .form-field::placeholder { color: var(--muted); }
+    select.form-field option { background: var(--dark2); }
+    textarea.form-field { resize: vertical; min-height: 90px; }
+    .form-submit {
+      width: 100%; background: var(--gold); color: var(--dark);
+      font-weight: 700; font-size: 1rem; letter-spacing: .04em;
+      padding: 14px; border: none; border-radius: 8px; cursor: pointer;
+      font-family: inherit; transition: background .2s;
+    }
+    .form-submit:hover { background: var(--gold-lt); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid rgba(201,168,76,.12);
+      padding: 60px 5vw 30px;
+    }
+    .footer-inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .footer-brand .logo { font-size: 1.1rem; font-weight: 800; margin-bottom: .8rem; color: var(--gold); }
+    .footer-brand p { font-size: .85rem; color: var(--muted); max-width: 280px; }
+    .footer-col h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: grid; gap: .5rem; }
+    .footer-col ul li a { font-size: .88rem; color: var(--text); opacity: .7; transition: opacity .2s; }
+    .footer-col ul li a:hover { opacity: 1; color: var(--gold); }
+    .social-links { display: flex; gap: 14px; align-items: center; margin-top: 1.2rem; }
+    .social-links a {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+      color: var(--muted); transition: background .2s, color .2s, border-color .2s;
+    }
+    .social-links a:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+    .social-links svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      margin-top: 48px; padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      font-size: .8rem; color: var(--muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 4vw; }
+      .nav-links { display: none; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-visual .big-cross { display: none; }
+      .stat { padding: 16px 28px; }
+      .stat + .stat { border-left: none; border-top: 1px solid rgba(201,168,76,.15); }
+      .stats-inner { flex-direction: column; align-items: center; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .schedule-item { flex-wrap: wrap; }
+      .schedule-time { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="nav-logo">
+    <img src="HCC_logo.avif" alt="Hamilton Community Church" />
+    <div>
+      <div style="line-height:1.2;">Hamilton Community Church<br><span style="font-size:.72rem; font-weight:400; color:var(--gold); letter-spacing:.1em; text-transform:uppercase;">Production & Worship</span></div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">What We Do</a>
+    <a href="#team">Leadership</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#volunteer">Volunteer</a>
+  </div>
+  <a href="#volunteer" class="nav-cta">Join the team!</a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">
+    <span></span> Production &amp; Worship Team <span></span>
+  </p>
+  <h1>We Set the Stage.<br /><em>God Fills the Room.</em></h1>
+  <p>The team behind the cameras, sound, lights, and worship that serves to connect the disconnected every week at Hamilton Community Church.</p>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ── About ── -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">Community First.<br />God at the Centre.</h2>
+      <div class="divider"></div>
+      <p style="color:var(--muted); margin-bottom: 2rem;">
+        We're a family of people who love God and love others — musicians, tech volunteers, and creatives who show up every week because we believe worship is one of the most powerful ways to connect people to Jesus.
+      </p>
+      <p style="color:var(--muted);">
+        Whether you're walking through the doors for the first time or you've been part of this church for years, our goal is simple — to create a space where you feel welcome, seen, and close to God.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="icon">🎵</div>
+          <h4>Music Ministry</h4>
+          <p>Heartfelt worship that invites everyone — regardless of where they're at — into God's presence.</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">🎛️</div>
+          <h4>Audio Engineering</h4>
+          <p>Sound that keeps the focus on God.</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">💡</div>
+          <h4>Lighting &amp; Visuals</h4>
+          <p>Atmosphere and media that elevate the worship experience.</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">📺</div>
+          <h4>Live Streaming</h4>
+          <p>Bringing the service to those who worship from home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ── -->
+
+<!-- ── Services / What We Do ── -->
+<section class="services" id="services">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Our Ministry Areas</h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🥁</div>
+        <h3>Live Worship Band</h3>
+        <p>Guitars, keys, drums, bass, and vocals coming together to lead the congregation into God's presence with joy and authenticity.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎙️</div>
+        <h3>Vocals</h3>
+        <p>Lead vocals and background vocals that add depth and power to our Saturday worship experience.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎚️</div>
+        <h3>Front-of-House Audio</h3>
+        <p>Volunteers passionate about removing distractions so people can focus on what matters — hearing from God.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3>ProPresenter &amp; Slides</h3>
+        <p>Keeping words on screen so everyone can sing along, follow the message, and feel included in the service.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎬</div>
+        <h3>Video &amp; Broadcast</h3>
+        <p>Multi-camera live production streamed online every week so our extended church family can worship alongside us.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Stage Lighting &amp; Design</h3>
+        <p>Setting an atmosphere where people feel welcome to encounter God, whether it's their first Saturday or their hundredth.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Team ── -->
+<section class="team" id="team">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">The People</p>
+    <h2 class="section-title">Meet Our Leaders</h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+
+      <div class="team-card">
+        <div class="avatar" style="background:rgba(201,168,76,.12);">🎤</div>
+        <h3>Worship Service Director</h3>
+        <div class="role">Brit Bryant</div>
+        <p class="bio">Leads our worship and production teams and oversees the vision for services and special events.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="avatar" style="background:rgba(100,120,220,.12);">🎛️</div>
+        <h3>AV Director</h3>
+        <div class="role">Ned Van Breugel</div>
+        <p class="bio">Oversees technical production, equipment, and volunteers across production ministry areas.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="avatar" style="background:rgba(80,200,120,.12);">🎵</div>
+        <h3>Music Director</h3>
+        <div class="role">Andrew Harris</div>
+        <p class="bio">Leads the musical direction of our worship services, coordinates musicians, and develops the worship style of our service.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="avatar" style="background:rgba(80,180,120,.12);">🎚️</div>
+        <h3>Head Sound Engineer</h3>
+        <div class="role">Ethan Madding</div>
+        <p class="bio">Leads our audio team and ensures the consistent quality of the front-of-house mix.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="avatar" style="background:rgba(201,168,76,.08);">📺</div>
+        <h3>Head Switcher</h3>
+        <div class="role">Ned Van Breugel</div>
+        <p class="bio">Manages camera operators, the video switcher, and our online broadcast for services.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="avatar" style="background:rgba(130,80,200,.12);">✨</div>
+        <h3>Head Lighting Engineer</h3>
+        <div class="role">JJ Jacques</div>
+        <p class="bio">Programs our lighting console and designs the stage atmosphere for worship, sermons, and events.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Schedule ── -->
+<section class="schedule" id="schedule">
+  <div class="schedule-inner">
+    <p class="section-label">When We Serve</p>
+    <h2 class="section-title">Weekly Schedule</h2>
+    <div class="divider"></div>
+    <div class="schedule-list">
+
+      <div class="schedule-item">
+        <div class="schedule-day">
+          <strong>FRI</strong>
+          Rehearsal
+        </div>
+        <div class="schedule-divider"></div>
+        <div class="schedule-info">
+          <h4>Full Worship Team Rehearsal &amp; Sound Check</h4>
+          <p>Worship team — song prep, arrangement &amp; sound check</p>
+        </div>
+        <div class="schedule-time">6:00 PM</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-day">
+          <strong>SAT</strong>
+          Call Time
+        </div>
+        <div class="schedule-divider"></div>
+        <div class="schedule-info">
+          <h4>Worship Team Call Time</h4>
+          <p>Final worship team practice</p>
+        </div>
+        <div class="schedule-time">7:30 AM</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-day">
+          <strong>SAT</strong>
+          Meeting
+        </div>
+        <div class="schedule-divider"></div>
+        <div class="schedule-info">
+          <h4>Pre-Rehearsal Meeting &amp; Devotional</h4>
+          <p>Full team gathers before the service begins to run through structure and have a devotional</p>
+        </div>
+        <div class="schedule-time">9:25 AM</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-day">
+          <strong>SAT</strong>
+          Rehearsal
+        </div>
+        <div class="schedule-divider"></div>
+        <div class="schedule-info">
+          <h4>Dress Rehearsal</h4>
+          <p>Full run-through before the service</p>
+        </div>
+        <div class="schedule-time">10:00 AM</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-day">
+          <strong>SAT</strong>
+          Service
+        </div>
+        <div class="schedule-divider"></div>
+        <div class="schedule-info">
+          <h4>Morning Worship Service</h4>
+          <p>Live service (all teams)</p>
+        </div>
+        <div class="schedule-time">11:30 AM</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-day">
+          <strong>SAT</strong>
+          Training
+        </div>
+        <div class="schedule-divider"></div>
+        <div class="schedule-info">
+          <h4>Post-service meeting</h4>
+          <p>Debrief after the service. What went well? Any issues?</p>
+        </div>
+        <div class="schedule-time">After Service</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Gallery ── -->
+<section class="gallery-section" id="gallery">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">Our Community</p>
+    <h2 class="section-title">Photos</h2>
+    <div class="divider"></div>
+    <div class="slideshow">
+      <div class="slideshow-track" id="slideshow-track"></div>
+      <button class="slideshow-btn prev" onclick="slideshowMove(-1)">&#8249;</button>
+      <button class="slideshow-btn next" onclick="slideshowMove(1)">&#8250;</button>
+    </div>
+    <div class="slideshow-dots" id="slideshow-dots"></div>
+  </div>
+</section>
+
+<!-- ── Volunteer ── -->
+<section class="volunteer" id="volunteer">
+  <div class="volunteer-inner">
+    <p class="section-label">Join the team</p>
+    <h2>Ready to Use Your Gift?</h2>
+    <p>Whether you play an instrument, love technology, or want to serve behind the scenes — there's a place for you on this team. Fill out the form and we'll be in touch.</p>
+
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input id="f-first" type="text" class="form-field" placeholder="First Name" required />
+        <input id="f-last" type="text" class="form-field" placeholder="Last Name" required />
+      </div>
+      <div class="form-row">
+        <input id="f-email" type="email" class="form-field" placeholder="Email Address" required />
+        <input id="f-phone" type="tel" class="form-field" placeholder="Phone Number" />
+      </div>
+      <div class="form-row">
+        <select id="f-area" class="form-field" required onchange="toggleOtherInstrument(this.value)">
+          <option value="" disabled selected>Area of Interest</option>
+          <option>Vocals</option>
+          <option>Guitar</option>
+          <option>Keys</option>
+          <option>Drums</option>
+          <option>Bass</option>
+          <option>Other instrument</option>
+          <option>Front-of-House Audio</option>
+          <option>ProPresenter / Slides</option>
+          <option>Lighting</option>
+          <option>Camera</option>
+          <option>Livestream</option>
+          <option>General Help</option>
+        </select>
+      </div>
+      <div class="form-row" id="other-instrument-row" style="display:none;">
+        <input id="f-other-instrument" type="text" class="form-field" placeholder="What instrument do you play?" />
+      </div>
+      <div class="form-row">
+        <textarea id="f-bio" class="form-field" placeholder="Tell us a little about yourself"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Submit</button>
+    </form>
+
+    <div id="form-success" style="display:none; margin-top:1.5rem; color:var(--gold); font-weight:600;">
+      ✓ Thanks! We'll be in touch soon!
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="display:flex;align-items:center;gap:10px;"><img src="HCC_logo.avif" alt="" style="height:32px;width:auto;"> Hamilton Community Church</div>
+      <p>Production &amp; Worship Team — a community of volunteers using their gifts to connect people to God and to each other every week.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">What We Do</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#team">Meet the Team</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:worship@hamiltonchurch.com">Contact our Worship Services Director today!</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Hamilton Community Church Production &amp; Worship Team</span>
+    <div class="social-links">
+      <a href="https://www.instagram.com/hamiltoncommunitychurch/" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/HamiltonCommunityChurch" target="_blank" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@hamiltoncommunitychurch" target="_blank" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      </a>
+    </div>
+    <span>Made with ♥ for the glory of God</span>
+  </div>
+</footer>
+
+<script>
+  // ── Slideshow ──
+  // To add photos, just add filenames to this array:
+  const slideshowPhotos = [
+    "photos/alexiabenardophoto-3_2.webp",
+    "photos/alexiabenardophoto-21.webp",
+    "photos/alexiabenardophoto-7_2.webp",
+    "photos/alexiabenardophoto-11.webp",
+    "photos/alexiabenardophoto-18.webp",
+    "photos/Chino-HCC-April_04_2026-29.webp",
+    "photos/VictorODala-3_1.webp",
+    "photos/O18A7127.webp"
+  ];
+
+  let slideshowIndex = 0;
+  let slideshowTimer;
+
+  const track = document.getElementById('slideshow-track');
+  const dotsEl = document.getElementById('slideshow-dots');
+
+  slideshowPhotos.forEach((src, i) => {
+    const img = document.createElement('img');
+    img.src = src; img.alt = 'Hamilton Community Church';
+    track.appendChild(img);
+
+    const dot = document.createElement('button');
+    if (i === 0) dot.classList.add('active');
+    dot.onclick = () => slideshowGoTo(i);
+    dotsEl.appendChild(dot);
+  });
+
+  function slideshowGoTo(n) {
+    slideshowIndex = (n + slideshowPhotos.length) % slideshowPhotos.length;
+    track.style.transform = `translateX(-${slideshowIndex * 100}%)`;
+    dotsEl.querySelectorAll('button').forEach((d, i) =>
+      d.classList.toggle('active', i === slideshowIndex));
+    clearInterval(slideshowTimer);
+    slideshowTimer = setInterval(() => slideshowMove(1), 4000);
+  }
+
+  function slideshowMove(dir) { slideshowGoTo(slideshowIndex + dir); }
+
+  slideshowTimer = setInterval(() => slideshowMove(1), 4000);
+
+  // Smooth nav highlight on scroll
+  const sections = document.querySelectorAll('section[id], .stats-bar');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--gold)';
+      }
+    });
+  }, { threshold: 0.4 });
+
+  document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
+
+  // Volunteer form
+  function toggleOtherInstrument(val) {
+    document.getElementById('other-instrument-row').style.display =
+      val === 'Other instrument' ? 'flex' : 'none';
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const first = document.getElementById('f-first').value;
+    const last  = document.getElementById('f-last').value;
+    const email = document.getElementById('f-email').value;
+    const phone = document.getElementById('f-phone').value || 'Not provided';
+    const area  = document.getElementById('f-area').value;
+    const other = document.getElementById('f-other-instrument').value;
+    const bio   = document.getElementById('f-bio').value || 'Not provided';
+
+    const areaLine = area === 'Other instrument' && other
+      ? `Other instrument: ${other}`
+      : area;
+
+    const subject = encodeURIComponent(`Volunteer Interest — ${first} ${last}`);
+    const body = encodeURIComponent(
+`Hello!
+
+I would love to learn more about being involved in the HCC Production and Worship Team. Please see my information below:
+
+Name:             ${first} ${last}
+Email:            ${email}
+Phone:            ${phone}
+Area of Interest: ${areaLine}
+
+About me:
+${bio}
+`
+    );
+
+    window.location.href = `mailto:worship@hamiltonchurch.com?subject=${subject}&body=${body}`;
+
+    e.target.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Card entrance animation
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        cardObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .team-card, .about-card, .schedule-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity .4s ${i * 0.07}s ease, transform .4s ${i * 0.07}s ease, border-color .25s, box-shadow .25s`;
+    cardObs.observe(el);
+  });
+</script>
+</body>
+</html>
